@@ -44,7 +44,7 @@ export default function App() {
   return <div className={'site-shell theme-'+theme}>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar">
-      <a className="brand" href="#home"><span className="brand-mark">N</span><span>navi<span className="brand-accent">gator</span><small>PERSONAL PORTFOLIO</small></span></a>
+      <a className="brand" href="#home"><span className="brand-mark">IF</span><span>IGGIRANEZA FABRICE<small>PERSONAL PORTFOLIO</small></span></a>
       <nav className={open?'nav-links nav-open':'nav-links'}>{nav.map(([name,href])=><a key={name} href={href} onClick={()=>setOpen(false)}>{name}</a>)}</nav>
       <div className="top-actions">
         <button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label="Toggle colour theme">{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
@@ -96,6 +96,6 @@ export default function App() {
       </section>
       <section className="section-wrap contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><span className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</span><h2>Let's make something <span className="gradient-text">meaningful.</span></h2><p>I'm always interested in learning, collaborating and exploring thoughtful ideas.</p><a className="button-primary" href="https://github.com/fibra-01" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={17}/></a></div></section>
     </main>
-    <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark">N</span><span>navigator<small>BUILT WITH CURIOSITY</small></span></a><span>© {new Date().getFullYear()} Navigator. Growing one project at a time.</span><a className="back-top" href="#home">Back to top ↑</a></footer>
+    <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark">IF</span><span>IGGIRANEZA FABRICE<small>BUILT WITH CURIOSITY</small></span></a><span>© {new Date().getFullYear()} Navigator. Growing one project at a time.</span><a className="back-top" href="#home">Back to top ↑</a></footer>
   </div>
 }
