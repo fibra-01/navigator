@@ -56,7 +56,7 @@ export default function App() {
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
           <div className="availability"><span/> OPEN TO LEARNING & BUILDING</div>
-          <p className="hero-kicker">HELLO, WORLD. I'M A DEVELOPER IN PROGRESS.</p>
+          <p className="hero-kicker">HELLO, WORLD. I'M IGGIRANEZA FABRICE.</p>
           <h1>Ideas into <span className="gradient-text">impact.</span><br/>One project at a time.</h1>
           <p className="hero-description">I explore technology, build digital experiences and solve problems through code. This is where my projects, experiments and progress come together.</p>
           <div className="hero-actions"><a className="button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button-secondary" href="#about">Get to know me <ArrowDown size={16}/></a></div>
