@@ -132,3 +132,11 @@ h1{font-size:clamp(48px,6vw,76px);line-height:1.04;letter-spacing:-4px;margin-bo
   .reveal-ready { opacity: 1 !important; transform: none !important; }
   .hero-copy > *, .hero-art, .art-card, .art-orbit, .art-glow, .floating-chip, .art-dot, .ambient, .scroll-cue span { animation: none !important; }
 }
+
+/* Public email contact */
+.contact-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.contact-github{border-color:#a8ff0055;background:#07170d;color:#eaffed}
+.contact-email{display:inline-flex;position:relative;z-index:1;margin-top:20px;color:#c5f7cd;font-size:13px;font-weight:600;letter-spacing:.2px}
+.contact-email:hover{color:#a8ff00;text-decoration:underline;text-underline-offset:4px}
+.hero-socials a{white-space:nowrap}
+@media(max-width:560px){.contact-actions{flex-direction:column}.contact-actions a{width:100%;max-width:260px}.contact-email{font-size:12px}}
