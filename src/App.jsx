@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowDown, ArrowUpRight, Github, Sun, Moon, Code2, Layers3, ShieldCheck, Sparkles, Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowDown, ArrowUpRight, Github, Sun, Moon, Code2, Layers3, ShieldCheck, Sparkles, Menu, X, Star, GitFork, ExternalLink } from 'lucide-react'
 
 const nav = [['About','#about'],['Projects','#projects'],['Certificates','#certificates'],['Contact','#contact']]
 const skills = [
@@ -12,6 +12,35 @@ function Heading({tag,title,desc}) { return <div className="section-heading"><sp
 export default function App() {
   const [theme,setTheme] = useState('dark')
   const [open,setOpen] = useState(false)
+  const [projects,setProjects] = useState([])
+  const [projectsLoading,setProjectsLoading] = useState(true)
+  const [projectsError,setProjectsError] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    async function loadProjects() {
+      try {
+        const response = await fetch('https://api.github.com/users/fibra-01/repos?type=owner&sort=updated&per_page=100', {
+          headers: { Accept: 'application/vnd.github+json' },
+          signal: controller.signal
+        })
+        if (!response.ok) throw new Error('GitHub request failed')
+        const repositories = await response.json()
+        const featured = repositories
+          .filter(repo => !repo.fork && !repo.archived && repo.name.toLowerCase() !== 'navigator')
+          .sort((a,b) => new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at))
+          .slice(0,6)
+        setProjects(featured)
+      } catch (error) {
+        if (error.name !== 'AbortError') setProjectsError(true)
+      } finally {
+        if (!controller.signal.aborted) setProjectsLoading(false)
+      }
+    }
+    loadProjects()
+    return () => controller.abort()
+  }, [])
+
   return <div className={'site-shell theme-'+theme}>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar">
@@ -49,8 +78,17 @@ export default function App() {
         </div>
       </section>
       <section className="section-wrap section-block" id="projects">
-        <Heading tag="SELECTED WORK" title={<>Made with curiosity<span className="gradient-text">.</span></>} desc="A growing collection of experiments, applications and ideas. New work will appear here as projects are connected."/>
-        <div className="empty-projects"><div className="empty-icon"><Layers3 size={26}/></div><span className="eyebrow">PROJECTS ARE ON THE WAY</span><h3>The next idea could start here.</h3><p>Explore my GitHub repositories to see what I'm working on.</p><a className="button-secondary" href="https://github.com/fibra-01?tab=repositories" target="_blank" rel="noreferrer">View GitHub repositories <ArrowUpRight size={16}/></a></div>
+        <Heading tag="SELECTED WORK" title={<>Made with curiosity<span className="gradient-text">.</span></>} desc="Projects are loaded directly from my public GitHub repositories and refresh when someone visits the portfolio."/>
+        {projectsLoading && <div className="project-status"><span className="loading-dot"/> Loading projects from GitHub…</div>}
+        {!projectsLoading && projectsError && <div className="project-status">GitHub projects couldn't load right now. <a href="https://github.com/fibra-01?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories <ExternalLink size={14}/></a></div>}
+        {!projectsLoading && !projectsError && projects.length === 0 && <div className="project-status">No public projects are available to display yet. <a href="https://github.com/fibra-01?tab=repositories" target="_blank" rel="noreferrer">Visit GitHub <ExternalLink size={14}/></a></div>}
+        {!projectsLoading && !projectsError && projects.length > 0 && <div className="project-grid">{projects.map(repo=><article className="project-card" key={repo.id}>
+          <div className="project-card-top"><div className="project-card-icon"><Code2 size={19}/></div><span className="project-visibility">PUBLIC REPOSITORY</span></div>
+          <h3>{repo.name.replace(/[-_]/g,' ')}</h3><p>{repo.description || 'A project in my GitHub workspace. Explore the repository to learn more.'}</p>
+          <div className="project-meta">{repo.language && <span className="language-tag"><i/> {repo.language}</span>}<span><Star size={13}/> {repo.stargazers_count}</span><span><GitFork size={13}/> {repo.forks_count}</span></div>
+          <a className="project-link" href={repo.html_url} target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={15}/></a>
+        </article>)}</div>}
+        <a className="all-projects-link" href="https://github.com/fibra-01?tab=repositories" target="_blank" rel="noreferrer">See all GitHub repositories <ArrowUpRight size={15}/></a>
       </section>
       <section className="section-wrap section-block" id="certificates">
         <Heading tag="MILESTONES & LEARNING" title={<>Progress worth <span className="gradient-text">sharing.</span></>} desc="A space for verified certificates, courses and achievements."/>
