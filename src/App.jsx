@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import certificates from './data/certificates.json'
 import { ArrowDown, ArrowUpRight, Github, Sun, Moon, Code2, Layers3, ShieldCheck, Sparkles, Menu, X, Star, GitFork, ExternalLink, Mail } from 'lucide-react'
 
 const nav = [['About','#about'],['Projects','#projects'],['Certificates','#certificates'],['Contact','#contact']]
@@ -132,42 +133,25 @@ export default function App() {
         />
 
         <div className="certificate-grid">
-          <article className="certificate-card">
-            <div className="certificate-card-top">
-              <div className="certificate-icon"><Sparkles size={22}/></div>
-              <span className="certificate-type">HACKATHON</span>
-            </div>
-            <p className="certificate-issuer">STEM2CONNECT</p>
-            <h3>THREADLIGHT</h3>
-            <p className="certificate-description">
-              Certificate recognizing the submission of the THREADLIGHT project
-              to the STEM2CONNECT AI Hackathon.
-            </p>
-            <div className="certificate-card-footer">
-              <span>December 23, 2026</span>
-              <a href="mailto:stem2connect@gmail.com?subject=Certificate%20verification%20request"
-                 aria-label="Contact STEM2CONNECT for certificate verification">
-                Verify <ArrowUpRight size={15}/>
-              </a>
-            </div>
-          </article>
-
-          <article className="certificate-card">
-            <div className="certificate-card-top">
-              <div className="certificate-icon"><Sparkles size={22}/></div>
-              <span className="certificate-type">COURSE</span>
-            </div>
-            <p className="certificate-issuer">SAYLOR UNIVERSITY</p>
-            <h3>CS402: Computer Communications and Networks</h3>
-            <p className="certificate-description">
-              Certificate for CS402, covering computer communications
-              and networking concepts.
-            </p>
-            <div className="certificate-card-footer">
-              <span>May 13, 2026</span>
-              <span className="certificate-issued">CERTIFICATE</span>
-            </div>
-          </article>
+          {certificates.map(certificate => (
+            <article className="certificate-card" key={certificate.id}>
+              <div className="certificate-card-top">
+                <div className="certificate-icon"><Sparkles size={22}/></div>
+                <span className="certificate-type">{certificate.type}</span>
+              </div>
+              <p className="certificate-issuer">{certificate.issuer}</p>
+              <h3>{certificate.title}</h3>
+              <p className="certificate-description">{certificate.description}</p>
+              <div className="certificate-card-footer">
+                <span>{certificate.issuedOn}</span>
+                {certificate.verificationUrl ? (
+                  <a href={certificate.verificationUrl} aria-label={`${certificate.verificationLabel} for ${certificate.title}`}>
+                    {certificate.verificationLabel} <ArrowUpRight size={15}/>
+                  </a>
+                ) : <span className="certificate-issued">CERTIFICATE</span>}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
       <section className="section-wrap contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><span className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</span><h2>Let's make something <span className="gradient-text">meaningful.</span></h2><p>I'm always interested in learning, collaborating and exploring thoughtful ideas.</p><div className="contact-actions"><a className="button-primary" href="mailto:fabriceigiraneza925@gmail.com"><Mail size={17}/> Email me <ArrowUpRight size={17}/></a><a className="button-secondary contact-github" href="https://github.com/fibra-01" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={17}/></a></div><a className="contact-email" href="mailto:fabriceigiraneza925@gmail.com">fabriceigiraneza925@gmail.com</a></div></section>
