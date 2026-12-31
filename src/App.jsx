@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Github, Sun, Moon, Code2, Layers3, ShieldCheck, Sparkles, Menu, X, Star, GitFork, ExternalLink } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Github, Sun, Moon, Code2, Layers3, ShieldCheck, Sparkles, Menu, X, Star, GitFork, ExternalLink, Mail } from 'lucide-react'
 
 const nav = [['About','#about'],['Projects','#projects'],['Certificates','#certificates'],['Contact','#contact']]
 const skills = [
@@ -94,7 +94,7 @@ export default function App() {
           <h1>Ideas into <span className="gradient-text">impact.</span><br/>One project at a time.</h1>
           <p className="hero-description">I explore technology, build digital experiences and solve problems through code. This is where my projects, experiments and progress come together.</p>
           <div className="hero-actions"><a className="button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button-secondary" href="#about">Get to know me <ArrowDown size={16}/></a></div>
-          <div className="hero-socials"><a href="https://github.com/fibra-01" target="_blank" rel="noreferrer"><Github size={17}/> GitHub <ArrowUpRight size={13}/></a><span className="social-divider"/><span className="hero-note"><Sparkles size={15}/> Curious by nature. Building with purpose.</span></div>
+          <div className="hero-socials"><a href="https://github.com/fibra-01" target="_blank" rel="noreferrer"><Github size={17}/> GitHub <ArrowUpRight size={13}/></a><span className="social-divider"/><a href="mailto:fabriceigiraneza925@gmail.com"><Mail size={16}/> Email <ArrowUpRight size={13}/></a><span className="social-divider"/><span className="hero-note"><Sparkles size={15}/> Curious by nature. Building with purpose.</span></div>
         </div>
         <div className="hero-art" aria-label="Abstract colourful geometric artwork">
           <div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/><div className="art-glow"/>
@@ -128,7 +128,7 @@ export default function App() {
         <Heading tag="MILESTONES & LEARNING" title={<>Progress worth <span className="gradient-text">sharing.</span></>} desc="A space for verified certificates, courses and achievements."/>
         <div className="certificate-placeholder"><div className="certificate-icon"><Sparkles size={22}/></div><div><h3>Achievements will live here.</h3><p>Certificates can be added here once the secure email integration is configured.</p></div><span className="coming-soon">COMING SOON</span></div>
       </section>
-      <section className="section-wrap contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><span className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</span><h2>Let's make something <span className="gradient-text">meaningful.</span></h2><p>I'm always interested in learning, collaborating and exploring thoughtful ideas.</p><a className="button-primary" href="https://github.com/fibra-01" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={17}/></a></div></section>
+      <section className="section-wrap contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><span className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</span><h2>Let's make something <span className="gradient-text">meaningful.</span></h2><p>I'm always interested in learning, collaborating and exploring thoughtful ideas.</p><div className="contact-actions"><a className="button-primary" href="mailto:fabriceigiraneza925@gmail.com"><Mail size={17}/> Email me <ArrowUpRight size={17}/></a><a className="button-secondary contact-github" href="https://github.com/fibra-01" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={17}/></a></div><a className="contact-email" href="mailto:fabriceigiraneza925@gmail.com">fabriceigiraneza925@gmail.com</a></div></section>
     </main>
     <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark">IF</span><span>IGIRANEZA FABRICE<small>BUILT WITH CURIOSITY</small></span></a><span>© {new Date().getFullYear()} Navigator. Growing one project at a time.</span><a className="back-top" href="#home">Back to top ↑</a></footer>
   </div>
