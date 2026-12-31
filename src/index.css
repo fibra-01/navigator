@@ -140,3 +140,108 @@ h1{font-size:clamp(48px,6vw,76px);line-height:1.04;letter-spacing:-4px;margin-bo
 .contact-email:hover{color:#a8ff00;text-decoration:underline;text-underline-offset:4px}
 .hero-socials a{white-space:nowrap}
 @media(max-width:560px){.contact-actions{flex-direction:column}.contact-actions a{width:100%;max-width:260px}.contact-email{font-size:12px}}
+
+
+/* Navigator certificate collection */
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--surface), transparent);
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+}
+
+.certificate-card:hover {
+  transform: translateY(-4px);
+  border-color: #39ff1466;
+  box-shadow: 0 18px 38px #0002;
+}
+
+.certificate-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.certificate-card-top .certificate-icon {
+  margin: 0;
+  color: var(--accent);
+  background: #39ff1418;
+}
+
+.certificate-type {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--accent2);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.certificate-issuer {
+  margin: 0 0 9px;
+  color: var(--accent2);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.certificate-card h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.certificate-description {
+  flex: 1;
+  margin: 0 0 25px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.certificate-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.certificate-card-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent2);
+  font-weight: 800;
+}
+
+.certificate-issued {
+  color: var(--accent2);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 680px) {
+  .certificate-grid {
+    grid-template-columns: 1fr;
+  }
+}
