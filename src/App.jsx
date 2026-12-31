@@ -17,6 +17,40 @@ export default function App() {
   const [projectsError,setProjectsError] = useState(false)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const targets = '.section-block, .about-note, .focus-item, .project-card, .certificate-placeholder, .contact-panel'
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          revealObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' })
+    const observe = node => {
+      if (node.matches?.(targets)) {
+        node.classList.add('reveal-ready')
+        revealObserver.observe(node)
+      }
+      node.querySelectorAll?.(targets).forEach(child => {
+        child.classList.add('reveal-ready')
+        revealObserver.observe(child)
+      })
+    }
+    observe(document.querySelector('main'))
+    const mutationObserver = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) observe(node)
+      }))
+    })
+    mutationObserver.observe(document.querySelector('main'), { childList: true, subtree: true })
+    return () => {
+      revealObserver.disconnect()
+      mutationObserver.disconnect()
+    }
+  }, [])
+
+  useEffect(() => {
     const controller = new AbortController()
     async function loadProjects() {
       try {
@@ -44,7 +78,7 @@ export default function App() {
   return <div className={'site-shell theme-'+theme}>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar">
-      <a className="brand" href="#home"><span className="brand-mark">IF</span><span>IGGIRANEZA FABRICE<small>PERSONAL PORTFOLIO</small></span></a>
+      <a className="brand" href="#home"><span className="brand-mark">IF</span><span>IGIRANEZA FABRICE<small>PERSONAL PORTFOLIO</small></span></a>
       <nav className={open?'nav-links nav-open':'nav-links'}>{nav.map(([name,href])=><a key={name} href={href} onClick={()=>setOpen(false)}>{name}</a>)}</nav>
       <div className="top-actions">
         <button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label="Toggle colour theme">{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
@@ -56,7 +90,7 @@ export default function App() {
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
           <div className="availability"><span/> OPEN TO LEARNING & BUILDING</div>
-          <p className="hero-kicker">HELLO, WORLD. I'M IGGIRANEZA FABRICE.</p>
+          <p className="hero-kicker">HELLO, WORLD. I'M IGIRANEZA FABRICE.</p>
           <h1>Ideas into <span className="gradient-text">impact.</span><br/>One project at a time.</h1>
           <p className="hero-description">I explore technology, build digital experiences and solve problems through code. This is where my projects, experiments and progress come together.</p>
           <div className="hero-actions"><a className="button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button-secondary" href="#about">Get to know me <ArrowDown size={16}/></a></div>
@@ -65,7 +99,7 @@ export default function App() {
         <div className="hero-art" aria-label="Abstract colourful geometric artwork">
           <div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/><div className="art-glow"/>
           <div className="art-card card-back"><span>CREATE</span><b>✳</b></div>
-          <div className="art-card card-front"><span className="card-label">DIGITAL EXPLORER</span><div className="art-symbol">N<span>.</span></div><div className="art-card-bottom"><span>Curiosity → Creation</span><span>01 / ∞</span></div></div>
+          <div className="art-card card-front"><span className="card-label">DIGITAL EXPLORER</span><div className="art-symbol">IF<span>.</span></div><div className="art-card-bottom"><span>Curiosity → Creation</span><span>01 / ∞</span></div></div>
           <div className="floating-chip chip-code"><Code2 size={15}/> BUILD</div><div className="floating-chip chip-shield"><ShieldCheck size={15}/> SECURE</div><div className="art-dot dot-one"/><div className="art-dot dot-two"/>
         </div>
         <a className="scroll-cue" href="#about"><span/> SCROLL TO EXPLORE</a>
@@ -96,6 +130,6 @@ export default function App() {
       </section>
       <section className="section-wrap contact-section" id="contact"><div className="contact-panel"><div className="contact-orb"/><span className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</span><h2>Let's make something <span className="gradient-text">meaningful.</span></h2><p>I'm always interested in learning, collaborating and exploring thoughtful ideas.</p><a className="button-primary" href="https://github.com/fibra-01" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={17}/></a></div></section>
     </main>
-    <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark">IF</span><span>IGGIRANEZA FABRICE<small>BUILT WITH CURIOSITY</small></span></a><span>© {new Date().getFullYear()} Navigator. Growing one project at a time.</span><a className="back-top" href="#home">Back to top ↑</a></footer>
+    <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark">IF</span><span>IGIRANEZA FABRICE<small>BUILT WITH CURIOSITY</small></span></a><span>© {new Date().getFullYear()} Navigator. Growing one project at a time.</span><a className="back-top" href="#home">Back to top ↑</a></footer>
   </div>
 }
