@@ -42,3 +42,41 @@ h1{font-size:clamp(48px,6vw,76px);line-height:1.04;letter-spacing:-4px;margin-bo
 @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
 @media(max-width:850px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.project-grid{grid-template-columns:1fr}.project-card{min-height:235px}}
+
+
+/* Design 27 — neon matrix green */
+.site-shell{--bg:#030b06;--surface:#08170d;--text:#f1fff3;--muted:#a4bba9;--line:rgba(120,255,145,.17);--accent:#39ff14;--accent2:#00e676}
+.theme-light{--bg:#f3fff3;--surface:#ffffff;--text:#102016;--muted:#536c5b;--line:rgba(24,105,48,.18);--accent:#168b35;--accent2:#0a9d45}
+.ambient-one{background:#00e676;opacity:.15}
+.ambient-two{background:#a8ff00;opacity:.12}
+.gradient-text{background:linear-gradient(100deg,#a8ff00 0%,#39ff14 48%,#00e676 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.theme-light .gradient-text{background:linear-gradient(100deg,#368d12 0%,#159b42 55%,#087f65 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-kicker{color:#9dff00}
+.brand-accent{color:var(--accent2)}
+.brand-mark{background:linear-gradient(135deg,#8dff00,#00c853);box-shadow:0 7px 24px #39ff1442}
+.top-cta,.button-primary{background:linear-gradient(110deg,#8dff00,#39d353 55%,#00c853);color:#071308;box-shadow:0 8px 24px #39ff142b}
+.top-cta:hover,.button-primary:hover,.button-secondary:hover{box-shadow:0 12px 28px #39ff1435}
+.art-glow{background:linear-gradient(135deg,#9dff00,#00e676);opacity:.23}
+.art-orbit{border-color:#7cff654d}
+.orbit-b{border-color:#00e67645}
+.card-back{background:linear-gradient(145deg,#9dff00,#20c85a 65%,#087b39)}
+.card-front{background:linear-gradient(145deg,#0b2814,#06150b);border-color:#7dff8b38}
+.card-front:before{background:#00e676}
+.art-symbol{text-shadow:9px 13px 0 #159b42}
+.art-symbol span{color:#a8ff00}
+.chip-code{color:#a8ff00}
+.chip-shield{color:#00e676}
+.dot-one{background:#a8ff00;box-shadow:0 0 20px #a8ff00}
+.dot-two{background:#00e676}
+.focus-icon{background:#39ff1420;color:#8dff00}
+.focus-1{background:#00e67620;color:#00c853}
+.focus-2{background:#a8ff001f;color:#8dbe00}
+.project-card:hover{border-color:#39ff1480}
+.project-card-icon,.empty-icon{background:#39ff1426;color:#8dff00}
+.certificate-icon{color:#8dff00;background:#39ff141c}
+.contact-panel{background:linear-gradient(125deg,#102b16,#0b351b 65%,#07502c)}
+.contact-panel .eyebrow{color:#a8ff00}
+.contact-orb{background:#39ff14}
+@media(prefers-reduced-motion:no-preference){
+ .hero-art:before{content:'';position:absolute;inset:5% 0;background:repeating-linear-gradient(90deg,transparent 0 28px,#39ff1409 29px 30px),repeating-linear-gradient(0deg,transparent 0 34px,#39ff1407 35px 36px);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);pointer-events:none}
+}
