@@ -1,0 +1,22 @@
+[
+  {
+    "id": "stem2connect-threadlight-2026",
+    "issuer": "STEM2CONNECT",
+    "type": "HACKATHON",
+    "title": "THREADLIGHT",
+    "description": "Certificate recognizing the submission of the THREADLIGHT project to the STEM2CONNECT AI Hackathon. This records project submission, not a competition win or placement.",
+    "issuedOn": "December 23, 2026",
+    "verificationUrl": "mailto:stem2connect@gmail.com?subject=Certificate%20verification%20request",
+    "verificationLabel": "Contact issuer"
+  },
+  {
+    "id": "saylor-cs402-2026",
+    "issuer": "SAYLOR UNIVERSITY",
+    "type": "COURSE",
+    "title": "CS402: Computer Communications and Networks",
+    "description": "Certificate for completing CS402: Computer Communications and Networks.",
+    "issuedOn": "May 13, 2026",
+    "verificationUrl": "",
+    "verificationLabel": ""
+  }
+]
